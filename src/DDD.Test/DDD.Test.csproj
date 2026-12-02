@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <Title>DDD Test Helpers</Title>
+    <Authors>Wiktor Bejma</Authors>
+    <Company />
+    <Description>Event containers, dispatchers and in-memory persistence doubles for suites built on DDD.</Description>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="DDD.Application" />
+    <PackageReference Include="DDD.Domain" />
+    <PackageReference Include="TUnit.Core" />
+    <PackageReference Include="Utils" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="DDD.Test.Tests" />
+  </ItemGroup>
+</Project>
