@@ -31,7 +31,7 @@ DDD.Test/
   Directory.Packages.props     central package management
   nuget.config                 the private GitHub feed
   dotnet-tools.json            CSharpier
-  DDD.Test.sln
+  DDD.Test.slnx
   src/DDD.Test/                           Events/, Persistence/
   src/DDD.Test.AspNetCore/
   tests/DDD.Test.Tests/                   one folder per module under Unit/
@@ -41,7 +41,7 @@ DDD.Test/
 
 ```bash
 # build
-dotnet build DDD.Test.sln
+dotnet build DDD.Test.slnx
 
 # unit tests (TUnit ships its own runner, so the suite runs as a program)
 dotnet run --project tests/DDD.Test.Tests
