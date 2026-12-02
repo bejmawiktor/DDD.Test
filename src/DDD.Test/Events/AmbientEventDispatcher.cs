@@ -1,5 +1,4 @@
 using DDD.Domain.Events;
-using TUnit.Core;
 
 namespace DDD.Test.Events;
 

@@ -5,7 +5,6 @@ using DDD.Test.Tests.Unit.Events.TestDoubles;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Http;
 using Microsoft.Extensions.DependencyInjection;
-using TUnit.Core;
 
 namespace DDD.Test.Tests.Unit.AspNetCore;
 

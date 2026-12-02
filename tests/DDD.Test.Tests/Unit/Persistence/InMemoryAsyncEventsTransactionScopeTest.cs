@@ -1,9 +1,7 @@
 using DDD.Domain.Events;
-using DDD.Domain.Persistence;
 using DDD.Test.Events;
 using DDD.Test.Persistence;
 using DDD.Test.Tests.Unit.Events.TestDoubles;
-using TUnit.Core;
 
 namespace DDD.Test.Tests.Unit.Persistence;
 
