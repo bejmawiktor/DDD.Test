@@ -3,7 +3,6 @@ using DDD.Domain.Persistence;
 using DDD.Test.Events;
 using DDD.Test.Tests.Unit.Events.TestDoubles;
 using DDD.Test.Tests.Unit.Persistence.TestDoubles;
-using TUnit.Core;
 
 namespace DDD.Test.Tests.Unit.Persistence;
 

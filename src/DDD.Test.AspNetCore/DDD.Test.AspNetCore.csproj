@@ -1,0 +1,24 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <Title>DDD Test Helpers for AspNetCore</Title>
+    <Authors>Wiktor Bejma</Authors>
+    <Company />
+    <Description>Per-request event dispatch for acceptance suites running a host per test in parallel.</Description>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="DDD.Domain" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\DDD.Test\DDD.Test.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="DDD.Test.Tests" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,9 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/DDD.Test.AspNetCore/DDD.Test.AspNetCore.csproj" />
+    <Project Path="src/DDD.Test/DDD.Test.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/DDD.Test.Tests/DDD.Test.Tests.csproj" />
+  </Folder>
+</Solution>

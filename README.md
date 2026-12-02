@@ -9,18 +9,18 @@ ship independently, so a unit test project never has to drag infrastructure in.
 
 ## Packages
 
-`src/DDD.Test` is the only project so far, holding `Events/` and `Persistence/`.
-The rest of the family is planned along the same split the `DDD` packages already
-follow — the core package stays free of a bus, a database driver and ASP.NET Core:
+Only what needs a `DDD` type lives here. Helpers that depend on `Utils` alone, or on
+no library at all — test data, the unit-of-work factory, the Postgres test database,
+the Kafka snapshot stack, test authentication — are in
+[Utils.Test](../Utils.Test), which this repository sits on top of the way `DDD` sits
+on `Utils`.
 
 | Package | Depends on | What it gives you |
 | --- | --- | --- |
-| **DDD.Test** | `DDD.Domain`, `DDD.Application`, TUnit | `EventsContainer<TEvent>` and a capturing dispatcher, the ambient/discarding event dispatchers that let suites run in parallel, `InMemoryDtoRepository<TDto, TKey>` and in-memory unit-of-work / transaction-scope bases. |
-| **DDD.Test.AspNetCore** | ASP.NET Core | `TestAuthenticationHandler` (bearer token as the acting user), `ProblemDetails` assertions, the startup filter pointing the ambient dispatcher at the request's own host, a `TestWebApplicationFactory<TProgram>` base. |
-| **DDD.Test.Persistence.Postgres** | Testcontainers, Npgsql, EF Core | a Postgres test database: container with the data directory in memory, a template built once and cloned per test, connection-string building, pool clearing. |
-| **DDD.Test.Messaging.Kafka** | Confluent.Kafka, Wolverine | the snapshot stack (`SnapshotsContainer`, `SnapshotsPublisher` and their builders, `PublishedSnapshot`), fresh topic and consumer group per test. |
+| **DDD.Test** | `DDD.Domain`, `DDD.Application`, TUnit | `EventsContainer<TEvent>` and a capturing dispatcher, the ambient/discarding event dispatchers that let suites run in parallel, `InMemoryDtoRepository<TDto, TKey>`, and the in-memory events unit of work and transaction scope. |
+| **DDD.Test.AspNetCore** | `DDD.Test`, ASP.NET Core | the startup filter pointing the ambient dispatcher at the request's own host, so acceptance tests running a host each can run in parallel. |
 
-Adding one of them is a new project under `src/`, a `PackageVersion` entry and
+Adding another one is a new project under `src/`, a `PackageVersion` entry and
 one more `Pack` step in `.github/workflows/deploy-nuget.yml`.
 
 ## Layout
@@ -31,16 +31,17 @@ DDD.Test/
   Directory.Packages.props     central package management
   nuget.config                 the private GitHub feed
   dotnet-tools.json            CSharpier
-  DDD.Test.sln
-  src/DDD.Test/
-  tests/DDD.Test.Tests/        one folder per module under Unit/
+  DDD.Test.slnx
+  src/DDD.Test/                           Events/, Persistence/
+  src/DDD.Test.AspNetCore/
+  tests/DDD.Test.Tests/                   one folder per module under Unit/
 ```
 
 ## Building & testing
 
 ```bash
 # build
-dotnet build DDD.Test.sln
+dotnet build DDD.Test.slnx
 
 # unit tests (TUnit ships its own runner, so the suite runs as a program)
 dotnet run --project tests/DDD.Test.Tests
